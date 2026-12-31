@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>New Year Surprise ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Satisfy&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app" class="app">
+
+    <!-- SCREEN 1: COUNTDOWN -->
+    <section class="screen screen-countdown active" data-screen="0" aria-label="New Year Countdown">
+      <div class="paper-grain" aria-hidden="true"></div>
+      <div class="countdown-inner">
+        <p class="countdown-heading" id="cd-heading">countdown 'til new year</p>
+        <div class="countdown-grid" id="cd-grid" aria-live="polite">
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-days">0</span>
+            <span class="cd-label">DAYS</span>
+          </div>
+          <span class="cd-colon" aria-hidden="true">:</span>
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-hours">00</span>
+            <span class="cd-label">HOURS</span>
+          </div>
+          <span class="cd-colon" aria-hidden="true">:</span>
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-minutes">00</span>
+            <span class="cd-label">MINUTES</span>
+          </div>
+          <span class="cd-colon" aria-hidden="true">:</span>
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-seconds">00</span>
+            <span class="cd-label">SECONDS</span>
+          </div>
+        </div>
+        <p class="cd-zero-msg hidden" id="cd-zero-msg"></p>
+        <p class="countdown-subtitle" id="cd-subtitle">miles apart, but counting down together</p>
+        <button class="pill-btn pill-btn-glass" id="btn-open-surprise" type="button" data-next>
+          open your new year surprise ♡
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: HERO PHOTO -->
+    <section class="screen screen-hero" data-screen="1" aria-label="Happy New Year Hero">
+      <img class="hero-bg-img" id="hero-img" src="photos/hero.svg" alt="Happy New Year My Love" />
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <h1 class="hero-title">
+          <span id="hero-line1">Happy New Year</span>
+          <span class="hero-line2-wrap">
+            <span id="hero-line2">My Love !</span>
+            <svg class="hero-heart-flourish" viewBox="0 0 80 60" fill="none" aria-hidden="true">
+              <path d="M12 42 C24 38, 30 14, 44 12 C56 10, 62 22, 46 34 C34 43, 22 30, 32 18 C39 10, 56 18, 68 38" stroke="#FAF3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </h1>
+        <button class="pill-btn pill-btn-cream" id="hero-next" type="button" data-next>Next</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: LOVE LETTER -->
+    <section class="screen screen-letter" data-screen="2" aria-label="Love Letter">
+      <div class="letter-inner">
+        <div class="letter-polaroids" aria-hidden="false">
+          <!-- Champagne glasses sticker -->
+          <svg class="sticker sticker-champagne" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <g transform="rotate(-14 36 48)">
+              <path d="M22 18 H44 L40 44 C39 50 27 50 26 44 Z" fill="#FFF3D1" stroke="#D8A74A" stroke-width="2.2"/>
+              <path d="M24 27 H42 L40 43 C39 48 27 48 26 43 Z" fill="#F2C864"/>
+              <line x1="33" y1="49" x2="33" y2="74" stroke="#E8DFD5" stroke-width="2.6" stroke-linecap="round"/>
+              <ellipse cx="33" cy="75" rx="11" ry="3.2" fill="#E8DFD5"/>
+            </g>
+            <g transform="rotate(14 60 48)">
+              <path d="M48 18 H70 L66 44 C65 50 53 50 52 44 Z" fill="#FFF3D1" stroke="#D8A74A" stroke-width="2.2"/>
+              <path d="M50 27 H68 L66 43 C65 48 53 48 52 43 Z" fill="#F2C864"/>
+              <line x1="59" y1="49" x2="59" y2="74" stroke="#E8DFD5" stroke-width="2.6" stroke-linecap="round"/>
+              <ellipse cx="59" cy="75" rx="11" ry="3.2" fill="#E8DFD5"/>
+            </g>
+            <path d="M46 10 L46 3 M38 14 L32 8 M54 14 L60 8" stroke="#FFE08A" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+
+          <figure class="polaroid polaroid-letter-1">
+            <img id="letter-img-1" src="photos/letter-1.svg" alt="Memory 1" />
+          </figure>
+          <figure class="polaroid polaroid-letter-2">
+            <img id="letter-img-2" src="photos/letter-2.svg" alt="Memory 2" />
+          </figure>
+
+          <!-- Confetti popper sticker -->
+          <svg class="sticker sticker-popper" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <path d="M26 74 L42 36 L64 58 Z" fill="#F4C150" stroke="#A66B12" stroke-width="2"/>
+            <path d="M34 55 L52 47 M30 65 L48 57" stroke="#D9534F" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="58" cy="24" r="3.5" fill="#FFD166"/>
+            <circle cx="72" cy="36" r="3" fill="#EF476F"/>
+            <circle cx="76" cy="20" r="2.8" fill="#FAF3EE"/>
+            <path d="M48 26 Q52 16 62 14 M64 46 Q74 44 80 50" stroke="#FFD166" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <h2 class="letter-heading" id="letter-heading">happy new year, my love ♡</h2>
+        <div class="letter-body" id="letter-body"></div>
+        <button class="pill-btn pill-btn-cream" id="letter-next" type="button" data-next>Next</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: OUR LITTLE MOMENTS OF 2026 -->
+    <section class="screen screen-moments" data-screen="3" aria-label="Our Little Moments of 2026">
+      <div class="section-inner">
+        <header class="section-header">
+          <h2 class="serif-heading" id="moments-heading">our little moments of 2026</h2>
+          <p class="serif-subheading" id="moments-subtitle">some of my favorite memories with you</p>
+        </header>
+
+        <div class="film-trio">
+          <figure class="film-frame film-left">
+            <div class="film-edge film-edge-top"><span>◄ 21</span><span>KODAK PORTRA 400</span><span>21A ►</span></div>
+            <div class="film-photo-wrap"><img id="moments-img-1" src="photos/moments-1.svg" alt="2026 Moment 1" /></div>
+            <div class="film-edge film-edge-bottom"><span>21</span><span>KODAK PORTRA 400</span><span>21A</span></div>
+          </figure>
+
+          <figure class="film-frame film-center">
+            <div class="film-edge film-edge-top"><span>◄ 22</span><span>KODAK PORTRA 400</span><span>22A ►</span></div>
+            <div class="film-photo-wrap"><img id="moments-img-2" src="photos/moments-2.svg" alt="2026 Moment 2" /></div>
+            <div class="film-edge film-edge-bottom"><span>22</span><span>KODAK PORTRA 400</span><span>22A</span></div>
+          </figure>
+
+          <figure class="film-frame film-right">
+            <div class="film-edge film-edge-top"><span>◄ 23</span><span>KODAK PORTRA 400</span><span>23A ►</span></div>
+            <div class="film-photo-wrap"><img id="moments-img-3" src="photos/moments-3.svg" alt="2026 Moment 3" /></div>
+            <div class="film-edge film-edge-bottom"><span>23</span><span>KODAK PORTRA 400</span><span>23A</span></div>
+          </figure>
+        </div>
+
+        <p class="section-caption" id="moments-caption"></p>
+        <button class="pill-btn pill-btn-cream" id="moments-next" type="button" data-next>Next</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: MORE MEMORIES TO COME -->
+    <section class="screen screen-more" data-screen="4" aria-label="More Memories to Come">
+      <div class="firework-layer" aria-hidden="true">
+        <svg class="fw fw-left" viewBox="0 0 180 180" fill="none">
+          <g stroke="#FAF3EE" stroke-width="1.6" stroke-linecap="round" opacity="0.72">
+            <line x1="90" y1="90" x2="90" y2="18"/><line x1="90" y1="90" x2="90" y2="162"/>
+            <line x1="90" y1="90" x2="18" y2="90"/><line x1="90" y1="90" x2="162" y2="90"/>
+            <line x1="90" y1="90" x2="38" y2="38"/><line x1="90" y1="90" x2="142" y2="142"/>
+            <line x1="90" y1="90" x2="142" y2="38"/><line x1="90" y1="90" x2="38" y2="142"/>
+            <line x1="90" y1="90" x2="62" y2="26"/><line x1="90" y1="90" x2="118" y2="154"/>
+            <line x1="90" y1="90" x2="154" y2="62"/><line x1="90" y1="90" x2="26" y2="118"/>
+            <line x1="90" y1="90" x2="118" y2="26"/><line x1="90" y1="90" x2="62" y2="154"/>
+            <line x1="90" y1="90" x2="26" y2="62"/><line x1="90" y1="90" x2="154" y2="118"/>
+          </g>
+        </svg>
+        <svg class="fw fw-right" viewBox="0 0 180 180" fill="none">
+          <g stroke="#FFD8B8" stroke-width="1.8" stroke-linecap="round" opacity="0.75">
+            <line x1="90" y1="90" x2="90" y2="14"/><line x1="90" y1="90" x2="90" y2="166"/>
+            <line x1="90" y1="90" x2="14" y2="90"/><line x1="90" y1="90" x2="166" y2="90"/>
+            <line x1="90" y1="90" x2="36" y2="36"/><line x1="90" y1="90" x2="144" y2="144"/>
+            <line x1="90" y1="90" x2="144" y2="36"/><line x1="90" y1="90" x2="36" y2="144"/>
+            <line x1="90" y1="90" x2="60" y2="22"/><line x1="90" y1="90" x2="120" y2="158"/>
+            <line x1="90" y1="90" x2="158" y2="60"/><line x1="90" y1="90" x2="22" y2="120"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="section-inner">
+        <header class="section-header">
+          <h2 class="serif-heading" id="more-heading">more memories to come</h2>
+          <p class="serif-subheading" id="more-subtitle">our story doesn't end here</p>
+        </header>
+
+        <div class="polaroid-quad">
+          <figure class="polaroid quad-1"><img id="more-img-1" src="photos/more-1.svg" alt="Future Memory 1" /></figure>
+          <figure class="polaroid quad-2"><img id="more-img-2" src="photos/more-2.svg" alt="Future Memory 2" /></figure>
+          <figure class="polaroid quad-3"><img id="more-img-3" src="photos/more-3.svg" alt="Future Memory 3" /></figure>
+          <figure class="polaroid quad-4"><img id="more-img-4" src="photos/more-4.svg" alt="Future Memory 4" /></figure>
+        </div>
+
+        <p class="section-caption" id="more-caption"></p>
+        <button class="pill-btn pill-btn-cream" id="more-next" type="button" data-next>Next</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: THINGS I WISH FOR US -->
+    <section class="screen screen-wishes" data-screen="5" aria-label="Things I Wish For Us">
+      <div class="section-inner wishes-inner">
+        <h2 class="script-heading" id="wishes-heading">things i wish for us in the coming year</h2>
+
+        <div class="wishes-layout">
+          <div class="wishes-col wishes-left" id="wishes-left"></div>
+
+          <div class="wishes-bouquet" aria-hidden="true">
+            <svg viewBox="0 0 220 300" fill="none" class="tulip-bouquet-svg">
+              <!-- Kraft paper wrap -->
+              <path d="M55 150 L165 150 L132 282 L88 282 Z" fill="#D4B48C" stroke="#B69368" stroke-width="2"/>
+              <path d="M62 150 L110 198 L158 150 L144 128 L76 128 Z" fill="#E3C7A1"/>
+              <!-- Stems & leaves -->
+              <path d="M110 156 L110 74 M94 156 L80 86 M126 156 L142 86 M102 156 L66 112 M118 156 L154 112" stroke="#3F6E38" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M84 152 C68 134 66 112 82 104 C92 122 94 140 84 152 Z" fill="#4D8244"/>
+              <path d="M136 152 C152 134 154 112 138 104 C128 122 126 140 136 152 Z" fill="#4D8244"/>
+              <!-- Red tulips -->
+              <g fill="#B81D24" stroke="#8F1218" stroke-width="1.5">
+                <path d="M96 76 C92 52 104 42 110 52 C116 42 128 52 124 76 C120 88 100 88 96 76 Z"/>
+                <path d="M66 90 C60 66 72 56 79 66 C86 56 96 66 92 88 C88 100 70 100 66 90 Z"/>
+                <path d="M128 88 C124 66 134 56 141 66 C148 56 160 66 154 90 C150 100 132 100 128 88 Z"/>
+                <path d="M52 116 C48 94 58 84 65 94 C72 84 82 94 78 114 C74 126 56 126 52 116 Z"/>
+                <path d="M142 114 C138 94 148 84 155 94 C162 84 172 94 168 116 C164 126 146 126 142 114 Z"/>
+              </g>
+              <!-- Ribbon bow -->
+              <path d="M88 214 Q110 226 132 214" stroke="#C94B53" stroke-width="5" stroke-linecap="round"/>
+              <path d="M110 218 C96 208 90 222 106 226 M110 218 C124 208 130 222 114 226" fill="#D9535B"/>
+            </svg>
+          </div>
+
+          <div class="wishes-col wishes-right" id="wishes-right"></div>
+        </div>
+
+        <button class="pill-btn pill-btn-cream" id="wishes-next" type="button" data-next>Next</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: OUR SONG -->
+    <section class="screen screen-song" data-screen="6" aria-label="Our Song">
+      <div class="section-inner song-inner">
+        <div class="song-stage">
+          <h2 class="song-heading" id="song-heading">Our song</h2>
+
+          <!-- Plaid bow top-left -->
+          <svg class="song-bow" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <defs>
+              <pattern id="gingham" width="12" height="12" patternUnits="userSpaceOnUse">
+                <rect width="12" height="12" fill="#B51C24"/>
+                <rect width="6" height="12" fill="#FFFFFF" fill-opacity="0.32"/>
+                <rect width="12" height="6" fill="#FFFFFF" fill-opacity="0.32"/>
+              </pattern>
+            </defs>
+            <g transform="rotate(-18 60 55)">
+              <path d="M58 54 C30 26 14 48 26 68 C36 82 54 68 58 58 Z" fill="url(#gingham)" stroke="#7E1016" stroke-width="2"/>
+              <path d="M62 54 C90 26 106 48 94 68 C84 82 66 68 62 58 Z" fill="url(#gingham)" stroke="#7E1016" stroke-width="2"/>
+              <path d="M54 60 L34 108 L48 102 L58 64 Z" fill="url(#gingham)" stroke="#7E1016" stroke-width="1.8"/>
+              <path d="M66 60 L86 108 L72 102 L62 64 Z" fill="url(#gingham)" stroke="#7E1016" stroke-width="1.8"/>
+              <circle cx="60" cy="57" r="10" fill="url(#gingham)" stroke="#7E1016" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <!-- Firework top-right -->
+          <svg class="song-firework" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+            <g stroke="#FFE5CA" stroke-width="1.8" stroke-linecap="round" opacity="0.85">
+              <line x1="80" y1="80" x2="80" y2="14"/><line x1="80" y1="80" x2="80" y2="146"/>
+              <line x1="80" y1="80" x2="14" y2="80"/><line x1="80" y1="80" x2="146" y2="80"/>
+              <line x1="80" y1="80" x2="32" y2="32"/><line x1="80" y1="80" x2="128" y2="128"/>
+              <line x1="80" y1="80" x2="128" y2="32"/><line x1="80" y1="80" x2="32" y2="128"/>
+              <line x1="80" y1="80" x2="54" y2="20"/><line x1="80" y1="80" x2="106" y2="140"/>
+              <line x1="80" y1="80" x2="140" y2="54"/><line x1="80" y1="80" x2="20" y2="106"/>
+            </g>
+          </svg>
+
+          <!-- Red card containing the docked YouTube player (or local audio card) -->
+          <div class="song-card">
+            <div class="yt-slot" id="yt-slot">
+              <div class="local-audio-fallback hidden" id="local-audio-card">
+                <p class="local-song-title" id="local-song-title">Coming Up Roses</p>
+                <p class="local-song-artist" id="local-song-artist">Harry Styles</p>
+                <button class="pill-btn pill-btn-cream" id="local-card-toggle" type="button">Play / Pause</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Overlapping polaroid bottom-right -->
+          <figure class="polaroid song-polaroid">
+            <img id="song-polaroid-img" src="photos/song-polaroid.svg" alt="Our Song Memory" />
+          </figure>
+
+          <!-- Two silver 4-point stars -->
+          <svg class="song-stars" viewBox="0 0 110 90" fill="none" aria-hidden="true">
+            <path d="M36 8 L42 30 L64 36 L42 42 L36 64 L30 42 L8 36 L30 30 Z" fill="#E3E3E6" stroke="#FFFFFF" stroke-width="1.5"/>
+            <path d="M78 34 L83 52 L101 57 L83 62 L78 80 L73 62 L55 57 L73 52 Z" fill="#CFCFD6" stroke="#FFFFFF" stroke-width="1.5"/>
+          </svg>
+        </div>
+
+        <button class="pill-btn pill-btn-cream song-next-btn" id="song-next" type="button" data-next>Next</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 8: FINAL CARD -->
+    <section class="screen screen-final" data-screen="7" aria-label="Final Surprise">
+      <div class="final-inner">
+        <div class="final-stage">
+          <!-- Hand-drawn white stars & sparkles -->
+          <svg class="doodle doodle-tl" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 4 L23 16 L35 19 L23 22 L20 35 L17 22 L5 19 L17 16 Z" stroke="#FAF3EE" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <svg class="doodle doodle-tr" viewBox="0 0 90 90" fill="none" aria-hidden="true">
+            <path d="M44 10 L49 36 L76 28 L54 48 L72 72 L46 56 L28 76 L36 50 L12 40 L38 36 Z" fill="#FAF3EE"/>
+          </svg>
+          <svg class="doodle doodle-ml" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 6 L23 17 L34 20 L23 23 L20 34 L17 23 L6 20 L17 17 Z" stroke="#FAF3EE" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <svg class="doodle doodle-mr" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <path d="M22 6 L25 18 L38 22 L25 26 L22 38 L19 26 L6 22 L19 18 Z" stroke="#FAF3EE" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+
+          <figure class="final-polaroid">
+            <img id="final-img" src="photos/final.svg" alt="Us" />
+          </figure>
+
+          <!-- Bottom-left red tulip bouquet in white paper -->
+          <svg class="final-bouquet" viewBox="0 0 200 230" fill="none" aria-hidden="true">
+            <path d="M35 110 L145 110 L120 218 L60 218 Z" fill="#F2EDE8" stroke="#D7CFC7" stroke-width="2"/>
+            <path d="M42 110 L90 152 L138 110" fill="#E6DFD8"/>
+            <path d="M90 112 L90 52 M72 112 L62 62 M108 112 L120 62" stroke="#3F6E38" stroke-width="4" stroke-linecap="round"/>
+            <g fill="#B81D24">
+              <path d="M78 56 C74 34 86 24 90 34 C94 24 106 34 102 56 C98 66 82 66 78 56 Z"/>
+              <path d="M48 68 C44 46 56 36 62 46 C68 36 78 46 74 68 C70 78 52 78 48 68 Z"/>
+              <path d="M108 68 C104 46 116 36 122 46 C128 36 138 46 134 68 C130 78 112 78 108 68 Z"/>
+              <path d="M36 92 C32 74 42 66 48 74 C54 66 64 74 60 92 C56 102 40 102 36 92 Z"/>
+              <path d="M120 92 C116 74 126 66 132 74 C138 66 148 74 144 92 C140 102 124 102 120 92 Z"/>
+            </g>
+            <path d="M68 176 Q90 186 112 176" stroke="#C94B53" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+
+          <!-- Bottom-right cute teddy bear holding red heart -->
+          <svg class="final-teddy" viewBox="0 0 200 220" fill="none" aria-hidden="true">
+            <circle cx="58" cy="54" r="22" fill="#A96E44"/>
+            <circle cx="58" cy="54" r="11" fill="#D49B6E"/>
+            <circle cx="142" cy="54" r="22" fill="#A96E44"/>
+            <circle cx="142" cy="54" r="11" fill="#D49B6E"/>
+            <ellipse cx="100" cy="148" rx="46" ry="48" fill="#A96E44"/>
+            <ellipse cx="100" cy="82" rx="44" ry="39" fill="#B5794D"/>
+            <ellipse cx="100" cy="92" rx="18" ry="14" fill="#E6B894"/>
+            <ellipse cx="100" cy="87" rx="6" ry="4.5" fill="#3B2314"/>
+            <path d="M94 96 Q100 102 106 96" stroke="#3B2314" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="80" cy="76" r="4.5" fill="#23140B"/>
+            <circle cx="120" cy="76" r="4.5" fill="#23140B"/>
+            <circle cx="81.5" cy="74.5" r="1.4" fill="#FFFFFF"/>
+            <circle cx="121.5" cy="74.5" r="1.4" fill="#FFFFFF"/>
+            <ellipse cx="64" cy="142" rx="17" ry="24" transform="rotate(24 64 142)" fill="#B5794D"/>
+            <ellipse cx="136" cy="142" rx="17" ry="24" transform="rotate(-24 136 142)" fill="#B5794D"/>
+            <ellipse cx="66" cy="188" rx="20" ry="14" fill="#945B35"/>
+            <ellipse cx="134" cy="188" rx="20" ry="14" fill="#945B35"/>
+            <path d="M100 132 C92 118, 70 120, 70 138 C70 155, 100 172, 100 172 C100 172, 130 155, 130 138 C130 120, 108 118, 100 132 Z" fill="#D92B3A" stroke="#A61724" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <button class="pill-btn pill-btn-glass final-replay-btn" id="btn-replay" type="button">
+          replay from start ↺
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Persistent YouTube Player Host (never display:none so playback persists across all screens) -->
+  <div id="yt-player-host" class="yt-player-host is-hidden" aria-hidden="true">
+    <div id="yt-player"></div>
+  </div>
+
+  <!-- Optional local audio element -->
+  <audio id="local-audio" preload="auto" loop></audio>
+
+  <!-- Subtle navigation & music controls -->
+  <button class="nav-back-btn hidden" id="btn-back" type="button" aria-label="Previous screen">←</button>
+  <div class="progress-dots" id="progress-dots" aria-hidden="true"></div>
+
+  <button class="music-pill" id="music-pill" type="button" aria-label="Toggle music">
+    <span class="music-icon" id="music-icon">♪</span>
+    <span class="music-label" id="music-label">Coming Up Roses</span>
+  </button>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
