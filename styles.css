@@ -41,6 +41,168 @@ body {
   display: none !important;
 }
 
+/* =========================================================
+   MONTHSARY PASSWORD GATE
+========================================================= */
+.lock-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 75% 20%, rgba(168, 66, 48, 0.52), transparent 52%),
+    radial-gradient(circle at 20% 80%, rgba(92, 16, 8, 0.78), transparent 58%),
+    linear-gradient(145deg, #5e1309 0%, #480b02 55%, #2d0501 100%);
+  transition: opacity 0.65s ease, transform 0.65s ease, visibility 0s linear 0.65s;
+}
+
+.lock-overlay.is-unlocked {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.lock-card {
+  position: relative;
+  z-index: 2;
+  width: min(370px, 92vw);
+  background: rgba(255, 245, 238, 0.08);
+  border: 1px solid rgba(250, 243, 238, 0.24);
+  border-radius: 24px;
+  padding: 28px 24px 24px;
+  text-align: center;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.lock-card.is-shaking {
+  animation: pinShake 0.42s ease;
+}
+
+@keyframes pinShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.lock-icon-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.lock-heart-svg {
+  width: 58px;
+  height: 58px;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.35));
+}
+
+.lock-shackle {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: 42px 28px;
+}
+
+.lock-icon-wrap.is-open .lock-shackle {
+  transform: translateY(-4px) rotate(24deg);
+}
+
+.lock-title {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 6vw, 2.65rem);
+  color: var(--cream);
+  line-height: 1.1;
+}
+
+.lock-prompt {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--cream-soft);
+  margin-top: 4px;
+}
+
+.lock-hint {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--champagne);
+  margin-top: 4px;
+}
+
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px 0 8px;
+}
+
+.pin-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(250, 243, 238, 0.55);
+  background: transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.pin-dot.filled {
+  background: var(--rose-gold);
+  border-color: var(--champagne);
+  transform: scale(1.2);
+  box-shadow: 0 0 12px rgba(244, 184, 168, 0.65);
+}
+
+.lock-status {
+  min-height: 20px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--champagne);
+  margin-bottom: 12px;
+}
+
+.pin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 248px;
+  margin: 0 auto;
+}
+
+.key-btn {
+  height: 52px;
+  border-radius: 14px;
+  border: 1px solid rgba(250, 243, 238, 0.2);
+  background: rgba(255, 245, 238, 0.1);
+  color: var(--cream);
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.key-btn:hover {
+  background: rgba(255, 245, 238, 0.2);
+}
+
+.key-btn:active {
+  transform: scale(0.93);
+  background: rgba(244, 184, 168, 0.32);
+}
+
+.key-btn-soft {
+  font-size: 1.05rem;
+  color: var(--champagne);
+}
+
 /* Global Ambient Canvas (petals, stardust, tap hearts, fireworks) */
 .ambient-canvas {
   position: fixed;

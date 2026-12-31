@@ -390,6 +390,8 @@
   let ytReady = false;
   let userPaused = false;
   let unlocked = false;
+  let siteUnlocked = !(cfg.password && cfg.password.enabled);
+  let pendingPlayOnReady = false;
   let loopInterval = null;
 
   function updateMusicUI(playing) {
@@ -400,7 +402,10 @@
   }
 
   function fadeYouTubeVolume(targetVol) {
-    if (!ytPlayer || !ytReady) return;
+    if (!ytPlayer || !ytReady) {
+      pendingPlayOnReady = true;
+      return;
+    }
     let vol = 0;
     ytPlayer.setVolume(0);
     const timer = setInterval(() => {
@@ -456,7 +461,10 @@
       return;
     }
 
-    if (!ytPlayer || !ytReady) return;
+    if (!ytPlayer || !ytReady) {
+      pendingPlayOnReady = true;
+      return;
+    }
     try {
       const t = typeof ytPlayer.getCurrentTime === "function" ? ytPlayer.getCurrentTime() : 0;
       if (forceSeekStart || t < LOOP_START || t >= LOOP_END) {
@@ -485,7 +493,10 @@
       return;
     }
 
-    if (!ytPlayer || !ytReady) return;
+    if (!ytPlayer || !ytReady) {
+      pendingPlayOnReady = true;
+      return;
+    }
     if (ytPlayer.getPlayerState() === 1) {
       userPaused = true;
       ytPlayer.pauseVideo();
@@ -519,7 +530,7 @@
       ytPlayer = new window.YT.Player("yt-player", {
         videoId: cfg.music.youtubeId,
         playerVars: {
-          autoplay: 1,
+          autoplay: 0,
           controls: 0,
           playsinline: 1,
           rel: 0,
@@ -528,7 +539,10 @@
         events: {
           onReady: function () {
             ytReady = true;
-            startMusic(false, true);
+            if (siteUnlocked || pendingPlayOnReady) {
+              startMusic(pendingPlayOnReady, true);
+              pendingPlayOnReady = false;
+            }
           },
           onStateChange: function (event) {
             if (event.data === 1) {
@@ -719,7 +733,7 @@
 
     // Global tap heart burst + Screen 5 tap-sky fireworks + music unlock
     window.addEventListener("pointerdown", (e) => {
-      if (!unlocked && !userPaused) startMusic(true, true);
+      if (siteUnlocked && !unlocked && !userPaused) startMusic(true, true);
       if (e.target.closest("button") || e.target.closest(".flip-polaroid") || e.target.closest(".clickable-photo")) return;
       if (currentScreen === 4) {
         spawnFirework(e.clientX, e.clientY);
@@ -729,6 +743,7 @@
     }, { passive: true });
 
     window.addEventListener("keydown", (e) => {
+      if (!siteUnlocked) return;
       if (!unlocked && !userPaused) startMusic(true, true);
       if (e.key === "Escape") lightbox.classList.add("hidden");
       if (e.key === "ArrowRight") goToScreen(currentScreen + 1);
@@ -736,8 +751,109 @@
     });
   }
 
+  /* =========================================================
+     CUTE MONTHSARY PASSWORD GATE (013126 -> UNLOCKS + STARTS MUSIC)
+  ========================================================= */
+  function setupPasswordGate() {
+    const overlay = document.getElementById("lock-overlay");
+    if (!cfg.password || !cfg.password.enabled) {
+      if (overlay) overlay.classList.add("is-unlocked");
+      siteUnlocked = true;
+      return;
+    }
+
+    const expected = String(cfg.password.code || "013126").replace(/\D/g, "");
+    const card = document.getElementById("lock-card");
+    const iconWrap = document.getElementById("lock-icon-wrap");
+    const statusEl = document.getElementById("lock-status");
+    const dots = Array.from(document.querySelectorAll("#pin-dots .pin-dot"));
+    document.getElementById("lock-title").textContent = cfg.password.title;
+    document.getElementById("lock-prompt").textContent = cfg.password.prompt;
+    document.getElementById("lock-hint").textContent = cfg.password.hint;
+
+    let entered = "";
+    let busy = false;
+
+    function syncDots() {
+      dots.forEach((d, i) => d.classList.toggle("filled", i < entered.length));
+    }
+
+    function submitPin() {
+      if (entered === expected) {
+        busy = true;
+        siteUnlocked = true;
+        iconWrap.classList.add("is-open");
+        statusEl.textContent = cfg.password.welcomeMessage || "welcome, my babi ♡";
+        const rect = card.getBoundingClientRect();
+        spawnFirework(rect.left + rect.width * 0.25, rect.top + 40);
+        spawnFirework(rect.left + rect.width * 0.75, rect.top + 40);
+        spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+        // Start music immediately on unlock gesture at 2:32 (152s) looping to 4:04 (244s)
+        userPaused = false;
+        startMusic(true, true);
+        setTimeout(() => {
+          overlay.classList.add("is-unlocked");
+        }, 650);
+      } else {
+        busy = true;
+        statusEl.textContent = cfg.password.wrongMessage || "try again, babi ♡";
+        card.classList.remove("is-shaking");
+        void card.offsetWidth;
+        card.classList.add("is-shaking");
+        setTimeout(() => {
+          entered = "";
+          syncDots();
+          busy = false;
+        }, 550);
+      }
+    }
+
+    function pushDigit(d) {
+      if (busy || siteUnlocked) return;
+      if (entered.length < expected.length) {
+        entered += d;
+        statusEl.textContent = "";
+        syncDots();
+        if (entered.length === expected.length) {
+          submitPin();
+        }
+      }
+    }
+
+    document.querySelectorAll("#pin-keypad .key-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (busy || siteUnlocked) return;
+        const k = btn.dataset.key;
+        if (k === "clear") {
+          entered = "";
+          statusEl.textContent = "";
+          syncDots();
+          const rect = btn.getBoundingClientRect();
+          spawnHeartBurst(rect.left + rect.width / 2, rect.top, 5);
+        } else if (k === "back") {
+          entered = entered.slice(0, -1);
+          syncDots();
+        } else {
+          pushDigit(k);
+        }
+      });
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (siteUnlocked || busy) return;
+      if (/^[0-9]$/.test(e.key)) {
+        pushDigit(e.key);
+      } else if (e.key === "Backspace") {
+        entered = entered.slice(0, -1);
+        syncDots();
+      }
+    });
+  }
+
   hydrateContent();
   initAmbient();
+  setupPasswordGate();
   startCountdown();
   setupInteractions();
   initMusic();
