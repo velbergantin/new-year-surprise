@@ -51,7 +51,7 @@ window.SITE_CONFIG = {
       "Happy New Year, babi! It's our 11th month together today, one month na lang first anniversary na natin, and I'm just so grateful na ikaw pa rin kasama ko papasok ng 2027.",
       "Sorry babi if hindi ako nakareply kanina, binasa ko kasi ulit lahat ng letters mo for me sa drive this time. Sabi mo pa sa Christmas letter mo na tamad ako magbasa, pero binasa ko talaga sila lahat. Yung mga sinulat mo every day during my 14 days training nung June, yung random notes mo kahit gabi na, pati yung sinulat mo habang naliligo ako kahit magkaaway tayo. Those efforts you do for me mean so much, and I want you to know na hindi sila nasasayang.",
       "Thank you for always taking care of me, bebe. Whenever busy ako sa work or reviewing, ikaw lagi yung nagreremind sa akin to rest, stay hydrated, and not push myself too hard. And whenever hindi ako okay or mabigat yung araw ko, you never force me to be okay agad. Just knowing na pwede akong lumapit sa'yo anytime, kahit magtitigan lang tayong dalawa, makes everything lighter.",
-      "So many little moments this year became my favorite because of you. Waking up with you sa bh, yung kamustahan natin after school kahit an hour lang hindi nagkita, yung may maiiwan sa kwarto para antayin yung isa, tapos matutulog na kakatapos lang magcall. Picking you up at school and after your duty hours, sitting at the plaza just talking, seeing your reaction when I gave you flowers, our sponti joyrides kahit ang pait nung Red Horse, and even yung super chaotic pero sobrang sayang araw sa bahay niyo with Tita, Tito, Ate Myra, Biboy, and sa mga kiddies jan lalo na si Mikay.",
+      "So many little moments this year became my favorite because of you. Waking up with you sa bh, yung kamustahan natin after school kahit an hour lang hindi nagkita, yung may maiiwan sa kwarto para antayin yung isa, tapos matutulog na kakatapos lang magcall. Picking you up at school and after your duty hours, sitting at the plaza just talking, seeing your reaction when I gave you flowers, our sponti joyrides kahit ang pait nung Red Horse, and even yung sobrang kulit at sobrang sayang araw sa bahay niyo with Tita, Tito, Ate Myra, Biboy, and sa mga kiddies jan lalo na si Mikay.",
       "I know our 2026 wasn't always easy. We've had arguments, tampuhan, and tiring days, pero buti na lang we stayed and kept choosing each other. Thank you sa time, sa effort, and sa pasensya mo sa akin, babi. Thank you for listening to all my stories and for loving me the way you do.",
       "This 2027, I promise to keep choosing you and to do better for us. I wish that life will always be gentle on you, babi. Sana makuha mo lahat ng goals mo, healthy ka palagi, and mas marami ka pang reasons to smile. Whenever things get heavy, nandito lang din ako palagi para sa'yo, pinky promise.",
       "Thank you for another year, bebe ko. Excited na ako sa first anniversary natin sa January 31 and sa lahat pa ng lakad, food trips, pictures, and new years with you. Padaba ko ika, sobra pa sa sobra, Mecka ko. ♡",
@@ -76,7 +76,7 @@ window.SITE_CONFIG = {
       "still smiling thinking about this night ride",
       "beach day with my favorite person ♡"
     ],
-    caption: "From our mornings sa bh, late night calls, and plaza talks, to picking you up at school, sponti joyrides, and super chaotic days at your house, thank you for making my 2026 so special. I'd do it all over again basta ikaw ang kasama.",
+    caption: "From our mornings sa bh, late night calls, and plaza talks, to picking you up at school, sponti joyrides, and happy days at your house, thank you for making my 2026 so special. I'd do it all over again basta ikaw ang kasama.",
     nextText: "Next"
   },
 
@@ -112,7 +112,7 @@ window.SITE_CONFIG = {
     right: [
       "to keep choosing each other every single day, no matter what",
       "to always be each other's safe place, comfort, and home",
-      "more chaotic, happy afternoons with the people we love",
+      "more fun, warm afternoons with the people we love",
       "our happiest first anniversary and many more new years together, babi"
     ],
     nextText: "Next"
