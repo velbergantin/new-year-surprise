@@ -94,7 +94,7 @@ window.SITE_CONFIG = {
       "more car rides, food trips & sponti joyrides ♡",
       "more cozy bh mornings & resting with you",
       "more silly faces & cute selfies of my babi ♡",
-      "our first anniversary (01/31) & many more dates 🤍"
+      "more late night snacks & ice cream whenever we feel hungry 🤍"
     ],
     caption: "If 2026 gave me this many reasons to smile because of you, mas excited pa ako sa 2027 natin. More food trips, sponti joyrides, pictures, and kwentuhan with you, babi. ♡",
     nextText: "Next"
