@@ -9,8 +9,207 @@
   let currentScreen = 0;
 
   /* =========================================================
+     AMBIENT CANVAS: PETALS, STARDUST, TAP HEARTS, FIREWORKS
+  ========================================================= */
+  const canvas = document.getElementById("ambient-canvas");
+  const ctx = canvas.getContext("2d");
+  const petals = [];
+  const sparkles = [];
+  const bursts = [];
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function initAmbient() {
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    const petalCount = window.innerWidth < 768 ? 12 : 20;
+    for (let i = 0; i < petalCount; i++) {
+      petals.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 4 + Math.random() * 5,
+        vy: 0.35 + Math.random() * 0.55,
+        vx: -0.25 + Math.random() * 0.5,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.025,
+        alpha: 0.16 + Math.random() * 0.28,
+        color: Math.random() > 0.45 ? "#f4b8a8" : "#d84b5c"
+      });
+    }
+
+    for (let i = 0; i < 26; i++) {
+      sparkles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 1 + Math.random() * 1.8,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.015 + Math.random() * 0.025
+      });
+    }
+
+    requestAnimationFrame(renderAmbient);
+  }
+
+  function spawnHeartBurst(x, y, count) {
+    const n = count || 7;
+    for (let i = 0; i < n; i++) {
+      const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.7;
+      const speed = 1.4 + Math.random() * 2.4;
+      bursts.push({
+        type: "heart",
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 0.8,
+        size: 6 + Math.random() * 6,
+        life: 1,
+        decay: 0.016 + Math.random() * 0.012,
+        color: ["#ff9eb0", "#f6d59c", "#faf3ee", "#e65c73"][i % 4]
+      });
+    }
+  }
+
+  function spawnPetalShower(x, y) {
+    for (let i = 0; i < 18; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 1.5 + Math.random() * 3.4;
+      bursts.push({
+        type: "petal",
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.5,
+        size: 5 + Math.random() * 5,
+        rot: Math.random() * Math.PI * 2,
+        life: 1,
+        decay: 0.012 + Math.random() * 0.008,
+        color: i % 2 === 0 ? "#e63950" : "#f4b8a8"
+      });
+    }
+  }
+
+  function spawnFirework(x, y) {
+    const colors = ["#ffe5b4", "#f4b8a8", "#ffffff", "#ffb3c1", "#ffd166"];
+    const baseColor = colors[Math.floor(Math.random() * colors.length)];
+    for (let i = 0; i < 24; i++) {
+      const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.12;
+      const speed = 1.8 + Math.random() * 3.2;
+      bursts.push({
+        type: "spark",
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        size: 2 + Math.random() * 2,
+        life: 1,
+        decay: 0.018 + Math.random() * 0.01,
+        color: i % 3 === 0 ? "#ffffff" : baseColor
+      });
+    }
+  }
+
+  function drawHeart(x, y, size, color, alpha) {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, alpha);
+    ctx.fillStyle = color;
+    ctx.translate(x, y);
+    ctx.beginPath();
+    const s = size * 0.5;
+    ctx.moveTo(0, s * 0.4);
+    ctx.bezierCurveTo(-s, -s * 0.4, -s * 1.1, s * 0.8, 0, s * 1.5);
+    ctx.bezierCurveTo(s * 1.1, s * 0.8, s, -s * 0.4, 0, s * 0.4);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function renderAmbient() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    // Golden stardust
+    for (const s of sparkles) {
+      s.phase += s.speed;
+      const a = 0.12 + (Math.sin(s.phase) + 1) * 0.22;
+      ctx.fillStyle = `rgba(246, 213, 156, ${a.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Floating petals
+    for (const p of petals) {
+      p.y += p.vy;
+      p.x += p.vx + Math.sin(p.y * 0.015) * 0.25;
+      p.rot += p.vrot;
+      if (p.y > h + 16) {
+        p.y = -16;
+        p.x = Math.random() * w;
+      }
+      if (p.x < -16) p.x = w + 16;
+      if (p.x > w + 16) p.x = -16;
+
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.r, p.r * 0.56, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Interactive bursts
+    for (let i = bursts.length - 1; i >= 0; i--) {
+      const b = bursts[i];
+      b.x += b.vx;
+      b.y += b.vy;
+      b.life -= b.decay;
+      if (b.type === "spark") {
+        b.vy += 0.045;
+        b.vx *= 0.985;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, b.life);
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (b.type === "petal") {
+        b.vy += 0.06;
+        b.rot += 0.08;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, b.life);
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.rot);
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, b.size, b.size * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else {
+        b.vy -= 0.02;
+        drawHeart(b.x, b.y, b.size, b.color, b.life);
+      }
+
+      if (b.life <= 0) bursts.splice(i, 1);
+    }
+
+    requestAnimationFrame(renderAmbient);
+  }
+
+  /* =========================================================
      HYDRATE TEXT & PHOTOS FROM config.js
   ========================================================= */
+  const lightboxMap = {};
+
   function setImgWithFallback(el, src, fallbackSvg) {
     if (!el) return;
     el.dataset.fallback = fallbackSvg;
@@ -30,13 +229,18 @@
 
     document.getElementById("hero-line1").textContent = cfg.hero.line1;
     document.getElementById("hero-line2").textContent = cfg.hero.line2;
+    document.getElementById("hero-hint").textContent = cfg.hero.hintText;
     document.getElementById("hero-next").textContent = cfg.hero.nextText;
     setImgWithFallback(document.getElementById("hero-img"), cfg.hero.photo, "photos/hero.svg");
 
+    document.getElementById("envelope-prompt").textContent = cfg.letter.envelopePrompt;
     document.getElementById("letter-heading").textContent = cfg.letter.heading;
+    document.getElementById("hug-text").textContent = cfg.letter.hugButtonText;
     document.getElementById("letter-next").textContent = cfg.letter.nextText;
     setImgWithFallback(document.getElementById("letter-img-1"), cfg.letter.photos[0], "photos/letter-1.svg");
     setImgWithFallback(document.getElementById("letter-img-2"), cfg.letter.photos[1], "photos/letter-2.svg");
+    lightboxMap.letter1 = { src: cfg.letter.photos[0], fallback: "photos/letter-1.svg", note: (cfg.letter.photoNotes || [])[0] || "" };
+    lightboxMap.letter2 = { src: cfg.letter.photos[1], fallback: "photos/letter-2.svg", note: (cfg.letter.photoNotes || [])[1] || "" };
 
     const letterBody = document.getElementById("letter-body");
     letterBody.innerHTML = "";
@@ -48,35 +252,39 @@
 
     document.getElementById("moments-heading").textContent = cfg.moments.heading;
     document.getElementById("moments-subtitle").textContent = cfg.moments.subtitle;
+    document.getElementById("moments-hint").textContent = cfg.moments.hintText;
     document.getElementById("moments-caption").textContent = cfg.moments.caption;
     document.getElementById("moments-next").textContent = cfg.moments.nextText;
-    setImgWithFallback(document.getElementById("moments-img-1"), cfg.moments.photos[0], "photos/moments-1.svg");
-    setImgWithFallback(document.getElementById("moments-img-2"), cfg.moments.photos[1], "photos/moments-2.svg");
-    setImgWithFallback(document.getElementById("moments-img-3"), cfg.moments.photos[2], "photos/moments-3.svg");
+    for (let i = 0; i < 3; i++) {
+      setImgWithFallback(document.getElementById(`moments-img-${i + 1}`), cfg.moments.photos[i], `photos/moments-${i + 1}.svg`);
+      lightboxMap[`moments${i + 1}`] = {
+        src: cfg.moments.photos[i],
+        fallback: `photos/moments-${i + 1}.svg`,
+        note: (cfg.moments.photoNotes || [])[i] || ""
+      };
+    }
 
     document.getElementById("more-heading").textContent = cfg.moreMemories.heading;
     document.getElementById("more-subtitle").textContent = cfg.moreMemories.subtitle;
+    document.getElementById("more-hint").textContent = cfg.moreMemories.hintText;
     document.getElementById("more-caption").textContent = cfg.moreMemories.caption;
     document.getElementById("more-next").textContent = cfg.moreMemories.nextText;
-    setImgWithFallback(document.getElementById("more-img-1"), cfg.moreMemories.photos[0], "photos/more-1.svg");
-    setImgWithFallback(document.getElementById("more-img-2"), cfg.moreMemories.photos[1], "photos/more-2.svg");
-    setImgWithFallback(document.getElementById("more-img-3"), cfg.moreMemories.photos[2], "photos/more-3.svg");
-    setImgWithFallback(document.getElementById("more-img-4"), cfg.moreMemories.photos[3], "photos/more-4.svg");
+    for (let i = 0; i < 4; i++) {
+      setImgWithFallback(document.getElementById(`more-img-${i + 1}`), cfg.moreMemories.photos[i], `photos/more-${i + 1}.svg`);
+      document.getElementById(`more-back-${i + 1}`).textContent = (cfg.moreMemories.backNotes || [])[i] || "more memories with you ♡";
+    }
 
     document.getElementById("wishes-heading").textContent = cfg.wishes.heading;
+    document.getElementById("wishes-hint").textContent = cfg.wishes.hintText;
     document.getElementById("wishes-next").textContent = cfg.wishes.nextText;
     renderWishList("wishes-left", cfg.wishes.left);
     renderWishList("wishes-right", cfg.wishes.right);
-
-    document.getElementById("song-heading").textContent = cfg.song.heading;
-    document.getElementById("song-next").textContent = cfg.song.nextText;
-    setImgWithFallback(document.getElementById("song-polaroid-img"), cfg.song.polaroidPhoto, "photos/song-polaroid.svg");
+    updateWishCounter();
 
     setImgWithFallback(document.getElementById("final-img"), cfg.final.photo, "photos/final.svg");
+    lightboxMap.final = { src: cfg.final.photo, fallback: "photos/final.svg", note: cfg.final.photoNote || "" };
+    document.getElementById("btn-celebrate").textContent = cfg.final.celebrateText;
     document.getElementById("btn-replay").textContent = cfg.final.replayText;
-
-    document.getElementById("local-song-title").textContent = cfg.music.title;
-    document.getElementById("local-song-artist").textContent = cfg.music.artist;
 
     const dotsWrap = document.getElementById("progress-dots");
     dotsWrap.innerHTML = "";
@@ -87,14 +295,34 @@
     }
   }
 
+  function updateWishCounter() {
+    const total = document.querySelectorAll(".wish-strip").length;
+    const sealed = document.querySelectorAll(".wish-strip.is-sealed").length;
+    const el = document.getElementById("wishes-counter");
+    if (sealed === total && total > 0) {
+      el.textContent = `all ${total} wishes sealed with love ♡`;
+    } else {
+      el.textContent = `${sealed} / ${total} wishes sealed ♡`;
+    }
+  }
+
   function renderWishList(containerId, items) {
     const el = document.getElementById(containerId);
     el.innerHTML = "";
     items.forEach((text) => {
-      const div = document.createElement("div");
-      div.className = "wish-strip";
-      div.textContent = text;
-      el.appendChild(div);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "wish-strip";
+      btn.innerHTML = `<span></span><span class="wish-seal" aria-hidden="true">♡</span>`;
+      btn.firstElementChild.textContent = text;
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        btn.classList.toggle("is-sealed");
+        const rect = btn.getBoundingClientRect();
+        spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 10);
+        updateWishCounter();
+      });
+      el.appendChild(btn);
     });
   }
 
@@ -120,15 +348,10 @@
       gridEl.classList.remove("hidden");
       zeroEl.classList.add("hidden");
       const totalSec = Math.floor(diff / 1000);
-      const days = Math.floor(totalSec / 86400);
-      const hours = Math.floor((totalSec % 86400) / 3600);
-      const mins = Math.floor((totalSec % 3600) / 60);
-      const secs = totalSec % 60;
-
-      dEl.textContent = String(days);
-      hEl.textContent = String(hours).padStart(2, "0");
-      mEl.textContent = String(mins).padStart(2, "0");
-      sEl.textContent = String(secs).padStart(2, "0");
+      dEl.textContent = String(Math.floor(totalSec / 86400));
+      hEl.textContent = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, "0");
+      mEl.textContent = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      sEl.textContent = String(totalSec % 60).padStart(2, "0");
     }
 
     tick();
@@ -136,32 +359,9 @@
   }
 
   /* =========================================================
-     NAVIGATION & PERSISTENT YT PLAYER DOCKING
+     NAVIGATION
   ========================================================= */
-  const ytHost = document.getElementById("yt-player-host");
-  const ytSlot = document.getElementById("yt-slot");
   const backBtn = document.getElementById("btn-back");
-
-  function syncPlayerDock() {
-    if (cfg.music.localAudioPath) {
-      ytHost.className = "yt-player-host is-hidden";
-      return;
-    }
-    if (currentScreen === 6 && ytSlot) {
-      const rect = ytSlot.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        ytHost.style.width = rect.width + "px";
-        ytHost.style.height = rect.height + "px";
-        ytHost.style.transform = `translate3d(${rect.left}px, ${rect.top}px, 0)`;
-        ytHost.className = "yt-player-host is-docked";
-        return;
-      }
-    }
-    ytHost.style.width = "300px";
-    ytHost.style.height = "169px";
-    ytHost.style.transform = "translate3d(-9999px, -9999px, 0)";
-    ytHost.className = "yt-player-host is-hidden";
-  }
 
   function goToScreen(index) {
     if (index < 0 || index >= totalScreens) return;
@@ -171,32 +371,31 @@
     screens[currentScreen].classList.add("active");
 
     backBtn.classList.toggle("hidden", currentScreen === 0);
-    const dots = document.querySelectorAll(".progress-dot");
-    dots.forEach((dot, i) => dot.classList.toggle("active", i === currentScreen));
-
-    requestAnimationFrame(syncPlayerDock);
-    setTimeout(syncPlayerDock, 300);
+    document.querySelectorAll(".progress-dot").forEach((dot, i) => {
+      dot.classList.toggle("active", i === currentScreen);
+    });
   }
 
   /* =========================================================
-     MUSIC CONTROLLER (YouTube IFrame API + Local MP3 option)
+     BACKGROUND MUSIC LOOP (EXACT 2:32 -> 4:04 UNTIL CLOSED)
   ========================================================= */
   const musicPill = document.getElementById("music-pill");
   const musicLabel = document.getElementById("music-label");
   const localAudio = document.getElementById("local-audio");
-  const localCard = document.getElementById("local-audio-card");
+
+  const LOOP_START = typeof cfg.music.startSeconds === "number" ? cfg.music.startSeconds : 152;
+  const LOOP_END = typeof cfg.music.endSeconds === "number" ? cfg.music.endSeconds : 244;
 
   let ytPlayer = null;
   let ytReady = false;
-  let isPlaying = false;
   let userPaused = false;
   let unlocked = false;
+  let loopInterval = null;
 
   function updateMusicUI(playing) {
-    isPlaying = playing;
     musicPill.classList.toggle("is-playing", playing);
     musicLabel.textContent = playing
-      ? `${cfg.music.title} • Playing`
+      ? `${cfg.music.title} ♪`
       : `Tap for ${cfg.music.title}`;
   }
 
@@ -212,19 +411,46 @@
       } else {
         ytPlayer.setVolume(vol);
       }
-    }, 110);
+    }, 100);
   }
 
-  function startMusic(fromUserGesture) {
+  function startLoopWatcher() {
+    if (loopInterval) clearInterval(loopInterval);
+    loopInterval = setInterval(() => {
+      if (userPaused) return;
+      if (cfg.music.localAudioPath) {
+        if (!localAudio.paused && localAudio.currentTime >= LOOP_END) {
+          localAudio.currentTime = LOOP_START;
+          localAudio.play().catch(() => {});
+        }
+        return;
+      }
+      if (ytPlayer && ytReady && typeof ytPlayer.getCurrentTime === "function") {
+        const state = ytPlayer.getPlayerState();
+        if (state === 1) {
+          const t = ytPlayer.getCurrentTime();
+          if (t >= LOOP_END || t < LOOP_START - 1) {
+            ytPlayer.seekTo(LOOP_START, true);
+          }
+        }
+      }
+    }, 250);
+  }
+
+  function startMusic(fromUserGesture, forceSeekStart) {
     if (userPaused && !fromUserGesture) return;
 
     if (cfg.music.localAudioPath) {
+      if (forceSeekStart || localAudio.currentTime < LOOP_START || localAudio.currentTime >= LOOP_END) {
+        try { localAudio.currentTime = LOOP_START; } catch (_) {}
+      }
       localAudio.volume = (cfg.music.autoplayVolume || 85) / 100;
       localAudio
         .play()
         .then(() => {
           unlocked = true;
           updateMusicUI(true);
+          startLoopWatcher();
         })
         .catch(() => updateMusicUI(false));
       return;
@@ -232,9 +458,14 @@
 
     if (!ytPlayer || !ytReady) return;
     try {
+      const t = typeof ytPlayer.getCurrentTime === "function" ? ytPlayer.getCurrentTime() : 0;
+      if (forceSeekStart || t < LOOP_START || t >= LOOP_END) {
+        ytPlayer.seekTo(LOOP_START, true);
+      }
       ytPlayer.unMute();
       ytPlayer.playVideo();
       fadeYouTubeVolume(cfg.music.autoplayVolume || 85);
+      startLoopWatcher();
       if (fromUserGesture) unlocked = true;
     } catch (_) {
       updateMusicUI(false);
@@ -245,7 +476,7 @@
     if (cfg.music.localAudioPath) {
       if (localAudio.paused) {
         userPaused = false;
-        startMusic(true);
+        startMusic(true, false);
       } else {
         userPaused = true;
         localAudio.pause();
@@ -255,14 +486,13 @@
     }
 
     if (!ytPlayer || !ytReady) return;
-    const state = ytPlayer.getPlayerState();
-    if (state === 1) {
+    if (ytPlayer.getPlayerState() === 1) {
       userPaused = true;
       ytPlayer.pauseVideo();
       updateMusicUI(false);
     } else {
       userPaused = false;
-      startMusic(true);
+      startMusic(true, false);
     }
   }
 
@@ -271,9 +501,13 @@
 
     if (cfg.music.localAudioPath) {
       localAudio.src = cfg.music.localAudioPath;
-      localCard.classList.remove("hidden");
-      document.getElementById("local-card-toggle").addEventListener("click", toggleMusic);
-      startMusic(false);
+      localAudio.addEventListener("loadedmetadata", () => {
+        try { localAudio.currentTime = LOOP_START; } catch (_) {}
+      });
+      localAudio.addEventListener("ended", () => {
+        if (!userPaused) startMusic(false, true);
+      });
+      startMusic(false, true);
       return;
     }
 
@@ -286,26 +520,25 @@
         videoId: cfg.music.youtubeId,
         playerVars: {
           autoplay: 1,
-          controls: 1,
+          controls: 0,
           playsinline: 1,
           rel: 0,
-          modestbranding: 1,
-          start: cfg.music.startSeconds || 142
+          start: LOOP_START
         },
         events: {
           onReady: function () {
             ytReady = true;
-            syncPlayerDock();
-            startMusic(false);
+            startMusic(false, true);
           },
           onStateChange: function (event) {
             if (event.data === 1) {
               unlocked = true;
               updateMusicUI(true);
+              startLoopWatcher();
             } else if (event.data === 2) {
               updateMusicUI(false);
-            } else if (event.data === 0) {
-              ytPlayer.seekTo(cfg.music.startSeconds || 142, true);
+            } else if (event.data === 0 && !userPaused) {
+              ytPlayer.seekTo(LOOP_START, true);
               ytPlayer.playVideo();
             }
           }
@@ -314,38 +547,198 @@
     };
   }
 
-  function setupEvents() {
+  /* =========================================================
+     INTERACTIVE WIDGETS (ENVELOPE, HUG, LIGHTBOX, FLIP, TEDDY)
+  ========================================================= */
+  function setupInteractions() {
+    // Next buttons
     document.querySelectorAll("[data-next]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (!unlocked && !userPaused) startMusic(true);
+      btn.addEventListener("click", (e) => {
+        const rect = btn.getBoundingClientRect();
+        if (btn.id === "btn-open-surprise") {
+          spawnFirework(rect.left + rect.width / 2, rect.top);
+          if (!userPaused) startMusic(true, !unlocked);
+        } else {
+          spawnHeartBurst(rect.left + rect.width / 2, rect.top, 6);
+          if (!unlocked && !userPaused) startMusic(true, true);
+        }
         goToScreen(currentScreen + 1);
       });
     });
 
     backBtn.addEventListener("click", () => goToScreen(currentScreen - 1));
-    document.getElementById("btn-replay").addEventListener("click", () => goToScreen(0));
+
+    // Replay resets envelope too so they can re-open it
+    document.getElementById("btn-replay").addEventListener("click", () => {
+      document.getElementById("envelope-stage").classList.remove("hidden");
+      document.getElementById("btn-open-envelope").classList.remove("is-opening");
+      document.getElementById("letter-content").classList.add("hidden");
+      goToScreen(0);
+    });
+
     musicPill.addEventListener("click", (e) => {
       e.stopPropagation();
       toggleMusic();
     });
 
-    const unlockOnce = () => {
-      if (!unlocked && !userPaused) startMusic(true);
-    };
-    window.addEventListener("pointerdown", unlockOnce, { passive: true });
+    // Wax-sealed envelope open
+    const envBtn = document.getElementById("btn-open-envelope");
+    envBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const rect = envBtn.getBoundingClientRect();
+      envBtn.classList.add("is-opening");
+      spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+      setTimeout(() => {
+        document.getElementById("envelope-stage").classList.add("hidden");
+        document.getElementById("letter-content").classList.remove("hidden");
+      }, 520);
+    });
+
+    // Hold-to-send-a-hug widget
+    const hugBtn = document.getElementById("hug-btn");
+    const hugFill = document.getElementById("hug-fill");
+    const hugStatus = document.getElementById("hug-status");
+    let hugProgress = 0;
+    let hugTimer = null;
+
+    function startHug(e) {
+      e.stopPropagation();
+      if (hugTimer) return;
+      hugTimer = setInterval(() => {
+        hugProgress = Math.min(100, hugProgress + 6);
+        hugFill.style.width = hugProgress + "%";
+        if (hugProgress >= 100) {
+          clearInterval(hugTimer);
+          hugTimer = null;
+          hugStatus.textContent = cfg.letter.hugCompleteText;
+          const rect = hugBtn.getBoundingClientRect();
+          spawnHeartBurst(rect.left + rect.width / 2, rect.top, 20);
+          spawnFirework(rect.left + rect.width / 2, rect.top - 40);
+        }
+      }, 45);
+    }
+
+    function stopHug() {
+      if (hugTimer) {
+        clearInterval(hugTimer);
+        hugTimer = null;
+      }
+      if (hugProgress < 100) {
+        hugProgress = 0;
+        hugFill.style.width = "0%";
+      }
+    }
+
+    hugBtn.addEventListener("pointerdown", startHug);
+    window.addEventListener("pointerup", stopHug);
+    window.addEventListener("pointercancel", stopHug);
+
+    // Flippable Polaroids on Screen 5
+    document.querySelectorAll(".flip-polaroid").forEach((card) => {
+      const flip = (e) => {
+        e.stopPropagation();
+        card.classList.toggle("is-flipped");
+        const rect = card.getBoundingClientRect();
+        spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 8);
+      };
+      card.addEventListener("click", flip);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          flip(e);
+        }
+      });
+    });
+
+    // Interactive bouquet petal shower on Screen 6
+    const bouquetBtn = document.getElementById("bouquet-btn");
+    bouquetBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      bouquetBtn.classList.remove("is-bouncing");
+      void bouquetBtn.offsetWidth;
+      bouquetBtn.classList.add("is-bouncing");
+      const rect = bouquetBtn.getBoundingClientRect();
+      spawnPetalShower(rect.left + rect.width / 2, rect.top + rect.height * 0.38);
+    });
+
+    // Interactive teddy bear on Screen 7
+    const teddyBtn = document.getElementById("teddy-btn");
+    const teddyBubble = document.getElementById("teddy-bubble");
+    let teddyIdx = 0;
+    teddyBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const msgs = cfg.final.teddyMessages || ["i love you ♡"];
+      teddyBubble.textContent = msgs[teddyIdx % msgs.length];
+      teddyIdx++;
+      teddyBtn.classList.remove("is-bouncing");
+      void teddyBtn.offsetWidth;
+      teddyBtn.classList.add("is-bouncing");
+      const rect = teddyBtn.getBoundingClientRect();
+      spawnHeartBurst(rect.left + rect.width / 2, rect.top + 30, 14);
+    });
+
+    // Celebrate button on Screen 7
+    document.getElementById("btn-celebrate").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      spawnFirework(w * 0.25, h * 0.28);
+      setTimeout(() => spawnFirework(w * 0.75, h * 0.25), 220);
+      setTimeout(() => spawnFirework(w * 0.5, h * 0.2), 450);
+      spawnPetalShower(w * 0.5, h * 0.45);
+      spawnHeartBurst(w * 0.5, h * 0.5, 18);
+    });
+
+    // Lightbox modal for clickable photos
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbNote = document.getElementById("lightbox-note");
+
+    document.querySelectorAll(".clickable-photo").forEach((el) => {
+      const open = (e) => {
+        e.stopPropagation();
+        const item = lightboxMap[el.dataset.lightboxKey];
+        if (!item) return;
+        setImgWithFallback(lbImg, item.src, item.fallback);
+        lbNote.textContent = item.note || "";
+        lightbox.classList.remove("hidden");
+      };
+      el.addEventListener("click", open);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open(e);
+        }
+      });
+    });
+
+    document.getElementById("lightbox-close").addEventListener("click", () => lightbox.classList.add("hidden"));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.add("hidden");
+    });
+
+    // Global tap heart burst + Screen 5 tap-sky fireworks + music unlock
+    window.addEventListener("pointerdown", (e) => {
+      if (!unlocked && !userPaused) startMusic(true, true);
+      if (e.target.closest("button") || e.target.closest(".flip-polaroid") || e.target.closest(".clickable-photo")) return;
+      if (currentScreen === 4) {
+        spawnFirework(e.clientX, e.clientY);
+      } else {
+        spawnHeartBurst(e.clientX, e.clientY, 6);
+      }
+    }, { passive: true });
+
     window.addEventListener("keydown", (e) => {
-      unlockOnce();
+      if (!unlocked && !userPaused) startMusic(true, true);
+      if (e.key === "Escape") lightbox.classList.add("hidden");
       if (e.key === "ArrowRight") goToScreen(currentScreen + 1);
       if (e.key === "ArrowLeft") goToScreen(currentScreen - 1);
     });
-
-    window.addEventListener("resize", syncPlayerDock);
-    screens[6].addEventListener("scroll", syncPlayerDock, { passive: true });
   }
 
   hydrateContent();
+  initAmbient();
   startCountdown();
-  setupEvents();
+  setupInteractions();
   initMusic();
-  syncPlayerDock();
 })();

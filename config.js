@@ -4,30 +4,37 @@ window.SITE_CONFIG = {
     targetDate: "2027-01-01T00:00:00",
     subtitle: "miles apart, but counting down together",
     buttonText: "open your new year surprise ♡",
-    zeroMessage: "happy new year, my love ♡"
+    zeroMessage: "happy new year, my babi ♡"
   },
 
   music: {
     title: "Coming Up Roses",
     artist: "Harry Styles",
     youtubeId: "_3GKsIFtEoE",
-    startSeconds: 142, // 2:22 — Second Chorus into YouTube Most Replayed #1 peak (2:32-2:37)
-    localAudioPath: "", // Optional: set to "audio/song.mp3" if you upload your own MP3
+    startSeconds: 152, // 2:32 exact start
+    endSeconds: 244,   // 4:04 exact loop end -> loops back to 2:32 until closed
+    localAudioPath: "", // Optional: set to "audio/song.mp3" to use your own MP3
     autoplayVolume: 85
   },
 
   hero: {
     line1: "Happy New Year",
-    line2: "My Love !",
+    line2: "My Babi!",
+    hintText: "tap anywhere for hearts ♡",
     nextText: "Next",
     photo: "photos/hero.svg"
   },
 
   letter: {
-    heading: "happy new year, my love ♡",
+    envelopePrompt: "tap the wax seal to open my letter",
+    heading: "happy new year, my babi ♡",
     photos: [
       "photos/letter-1.svg",
       "photos/letter-2.svg"
+    ],
+    photoNotes: [
+      "one of my favorite photos of us ♡",
+      "always smiling when i'm with you"
     ],
     paragraphs: [
       "happy new year, baby! another year has come to an end, and here we are, still loving each other and choosing to stay. i honestly don't know where to begin because there are so many things i want to tell you, but one thing is for sure: i'm so grateful that i get to welcome another year with you in my life.",
@@ -38,16 +45,24 @@ window.SITE_CONFIG = {
       "happy new year again, my baby. here's to another year of loving you, choosing you, and being thankful for you. someday, i hope we'll welcome a new year together, holding each other close instead of missing each other from afar. until that day comes, i'll keep loving you from here, with all the love i have to give.",
       "i love you so much, always and in all ways. here's to us and to all the beautiful things waiting for us this year. ♡"
     ],
+    hugButtonText: "hold to send a hug 🤍",
+    hugCompleteText: "hug received! i miss you so much ♡",
     nextText: "Next"
   },
 
   moments: {
     heading: "our little moments of 2026",
     subtitle: "some of my favorite memories with you",
+    hintText: "tap any film frame to zoom in",
     photos: [
       "photos/moments-1.svg",
       "photos/moments-2.svg",
       "photos/moments-3.svg"
+    ],
+    photoNotes: [
+      "still my favorite little memory of us ♡",
+      "wish i could relive this day over and over",
+      "you make every ordinary moment feel magical"
     ],
     caption: "a little collection of moments that made my 2026 extra special. from our silly conversations to the sweetest memories, every little thing with you became something worth keeping. i'm so happy i got to share these moments with you, and i'd choose to make them all over again.",
     nextText: "Next"
@@ -56,11 +71,18 @@ window.SITE_CONFIG = {
   moreMemories: {
     heading: "more memories to come",
     subtitle: "our story doesn't end here",
+    hintText: "tap any polaroid to flip • tap sky for fireworks ✨",
     photos: [
       "photos/more-1.svg",
       "photos/more-2.svg",
       "photos/more-3.svg",
       "photos/more-4.svg"
+    ],
+    backNotes: [
+      "more late-night dates & silly laughs together ♡",
+      "more photos we'll look back on years from now",
+      "more adventures, road trips & cozy nights in",
+      "every single midnight, always choosing you 🤍"
     ],
     caption: "if 2026 gave me so many reasons to smile because of you, i can't wait to see what 2027 has in store for us. more pictures, more laughter, more dates, more late-night talks, and more moments we'll wish we could relive. this is just another chapter of our story, and i'm so excited to keep writing it with you. ♡",
     nextText: "Next"
@@ -68,6 +90,7 @@ window.SITE_CONFIG = {
 
   wishes: {
     heading: "things i wish for us in the coming year",
+    hintText: "tap each wish to seal it with a ♡ • tap the bouquet for petals",
     left: [
       "more late-night calls and random conversations",
       "more memories that we'll look back on and smile",
@@ -83,14 +106,16 @@ window.SITE_CONFIG = {
     nextText: "Next"
   },
 
-  song: {
-    heading: "Our song",
-    polaroidPhoto: "photos/song-polaroid.svg",
-    nextText: "Next"
-  },
-
   final: {
     photo: "photos/final.svg",
+    photoNote: "happy new year, my babi. always yours ♡",
+    teddyMessages: [
+      "i love you so much, babi ♡",
+      "happy new year, babi! ✨",
+      "can't wait to hold you 🤍",
+      "always & forever, us 🌹"
+    ],
+    celebrateText: "celebrate ✨",
     replayText: "replay from start ↺"
   }
 };

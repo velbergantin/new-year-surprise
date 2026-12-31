@@ -1,6 +1,6 @@
 # Photos Folder
 
-Drop your 12 photos here, then update the filenames in `../config.js` (for example changing `photos/hero.svg` to `photos/hero.jpg`).
+Drop your 11 photos here, then update the filenames in `../config.js` (for example changing `photos/hero.svg` to `photos/hero.jpg`).
 
 | Slot | Recommended Filename | Screen |
 | --- | --- | --- |
@@ -14,5 +14,4 @@ Drop your 12 photos here, then update the filenames in `../config.js` (for examp
 | More Memories 2 | `more-2.jpg` | Screen 5 |
 | More Memories 3 | `more-3.jpg` | Screen 5 |
 | More Memories 4 | `more-4.jpg` | Screen 5 |
-| Our Song Polaroid | `song-polaroid.jpg` | Screen 7 |
-| Final Polaroid | `final.jpg` | Screen 8 |
+| Final Polaroid | `final.jpg` | Screen 7 |
