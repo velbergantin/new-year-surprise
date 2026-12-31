@@ -37,23 +37,24 @@ window.SITE_CONFIG = {
 
   letter: {
     envelopePrompt: "tap the wax seal to open my letter",
-    heading: "happy new year, my babi mecka ♡",
+    heading: "My Dearest Mecka, Happy New Year babi ♡",
     photos: [
       "photos/letter-1.svg",
       "photos/letter-2.svg"
     ],
     photoNotes: [
-      "my safe place & favorite person ♡",
-      "padabaon ko, always smiling with you"
+      "my favorite person, babi ♡",
+      "padaba ko ika, sobra"
     ],
     paragraphs: [
-      "happy new year, my babi! another year is ending, and as we step into 2027—and our 11th month together, just one month away from our first anniversary—i just want to pause and tell you how deeply grateful i am that i get to welcome a new year with you by my side.",
-      "i read all the letters you poured your heart into for me, babi—every single one from my 10 days of training in june, to your random late-night notes, to the ones you wrote even when we weren't okay. seeing how much love, thought, and effort you quietly put into loving me made me realize just how unbelievably lucky i am to have you.",
-      "thank you for always taking care of me in ways you probably don't even notice. thank you for constantly reminding me to rest, stay hydrated, and not push myself too hard when i'm busy with work and review. thank you for always telling me that i never have to carry heavy days alone, and that i can run to you anytime—even if we just sit quietly together and stare at each other.",
-      "i cherish every single moment we shared this year. waking up with you at the bh, checking in after school even after just an hour apart, waiting in the room while the other heads to class, and ending our nights on call. picking you up at 7/11 or after your duty hours, sitting at the plaza talking, surprising you with flowers, our spontaneous late-night joyrides, and even the chaotic, loud, happy afternoons with your family—every single one of them is my favorite because it has you in it.",
-      "we've had our share of tampuhan, misunderstandings, and tiring days, and i know it wasn't always easy. yet even on the hard mornings, you still loved me so gently and chose to stay. thank you for your patience, for trying to understand me, for listening to all my stories, and for loving me so fiercely and honestly. none of your efforts ever go unnoticed, babi—i appreciate every single piece of you.",
-      "as we welcome 2027, i promise to keep choosing you, to keep showing up for you, to listen better, and to love you even more gently than yesterday. i wish you peace, happiness, and every good thing you've been working hard for. whatever this new year brings, you will always have me cheering for you and holding your hand.",
-      "thank you for being my home, my comfort, and my favorite part of every single day. here's to another year of us, to our first anniversary soon, and to many more midnights together. padaba ko ika, sobra, my babi mecka. ♡"
+      "Happy New Year, babi! Isang taon na naman yung dumaan, at 11th month na natin today, isang buwan na lang first anniversary na natin. Gusto ko lang talaga sabihin sa'yo kung gaano ako ka-grateful na ikaw pa rin yung kasama ko papasok ng 2027.",
+      "Binasa ko lahat ng letters mo para sa akin, babi. Sabi mo pa sa Christmas letter mo na tamad ako magbasa, pero binasa ko sila isa-isa. Yung mga sinulat mo araw-araw noong 10 days ako sa training nung June, yung mga random notes mo kahit gabi na, pati yung sinulat mo habang naliligo ako kahit nagkatampuhan tayo. Hindi mo lang alam kung gaano ka-big deal sa akin yung effort mo na yon.",
+      "Thank you sa pag-aalaga mo sa akin palagi, bebe. Kapag busy ako sa work or nagre-review, ikaw lagi yung nagpapaalala na magpahinga ako, uminom ng tubig, at huwag masyado magpuyat. Lalo na kapag mabigat yung araw ko, hindi mo ako pinipilit maging okay agad. Sapat na sa akin yung alam kong pwede akong lumapit sa'yo kahit kailan, kahit magtitigan lang tayo.",
+      "Ang dami nating memories this year na hindi ko makakalimutan. Yung gigising tayo sa umaga sa bh, yung kamustahan after school kahit isang oras lang hindi nagkita, yung may maiiwan sa kwarto para antayin yung isa, tapos matutulog na galing sa call. Pati yung mga sundo sa 7/11 at after duty mo, yung tambay natin sa plaza, yung nagulat ka sa flowers, yung biglaang joyride sa gabi kahit mapait yung Red Horse, tsaka yung ang saya at ang ingay sa bahay niyo kasama sina Ate Myra at yung Kambal.",
+      "Alam ko hindi naging laging madali yung 2026 natin. Nagkaroon tayo ng tampuhan, away, at mga araw na pareho tayong pagod. Pero kahit ganon, nag-stay ka pa rin at pinili mo pa rin ako. Na-appreciate ko lahat ng pasensya mo, yung pakikinig mo sa mga kwento ko, at yung pagmamahal mo na hindi nagbabago.",
+      "Ngayong 2027, gusto ko pang bumawi sa'yo at mas galingan pa sa pag-aalaga at pakikinig sa'yo. Sana maging mabait yung bagong taon sa'yo, babi. Sana makuha mo lahat ng pinaghihirapan mo, maging healthy ka lagi, at mas dumami pa yung dahilan mo para ngumiti. Nandito lang din ako lagi para sa'yo, hindi ka nag-iisa.",
+      "Thank you for another year, babi, at sa lahat ng pagmamahal mo. Excited na ako sa first anniversary natin sa January 31 at sa lahat pa ng lakad, food trip, at bagong taon na magkasama tayo. Padaba ko ika, sobra pa sa sobra, Mecka ko. ♡",
+      "Love, Vel"
     ],
     hugButtonText: "hold to send a hug 🤍",
     hugCompleteText: "hug received! padaba ko ika, babi ♡",
@@ -74,7 +75,7 @@ window.SITE_CONFIG = {
       "spontaneous late-night joyrides & endless laughs",
       "every sundo, every call, every quiet moment with you"
     ],
-    caption: "from waking up together at the bh, late-night calls, and plaza talks, to spontaneous joyrides and chaotic family laughs—thank you for making 2026 the warmest year of my life. i'd choose to relive every single moment with you all over again.",
+    caption: "Mula sa mga umaga natin sa bh, late-night calls, at tambay sa plaza, hanggang sa biglaang joyride at tawaan sa bahay niyo, thank you kasi ginawa mong sobrang saya yung 2026 ko. Uulitin ko lahat yan basta ikaw ang kasama.",
     nextText: "Next"
   },
 
@@ -94,7 +95,7 @@ window.SITE_CONFIG = {
       "more surprise flowers & sneaky smiles with you",
       "our first anniversary (01/31) & many more new years 🤍"
     ],
-    caption: "if 2026 gave me so many reasons to be grateful because of you, i can't wait to see what 2027 holds for us. more food trips, more joyrides, more pictures, more quiet rests together, and more years of loving each other even better. ♡",
+    caption: "Kung naging ganito kasaya yung 2026 ko dahil sa'yo, mas excited pa ako sa 2027 natin. Mas maraming food trips, joyrides, pictures, at mahabang kwentuhan pa, babi. ♡",
     nextText: "Next"
   },
 
