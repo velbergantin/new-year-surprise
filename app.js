@@ -133,7 +133,6 @@
     const h = window.innerHeight;
     ctx.clearRect(0, 0, w, h);
 
-    // Golden stardust
     for (const s of sparkles) {
       s.phase += s.speed;
       const a = 0.12 + (Math.sin(s.phase) + 1) * 0.22;
@@ -143,7 +142,6 @@
       ctx.fill();
     }
 
-    // Floating petals
     for (const p of petals) {
       p.y += p.vy;
       p.x += p.vx + Math.sin(p.y * 0.015) * 0.25;
@@ -166,7 +164,6 @@
       ctx.restore();
     }
 
-    // Interactive bursts
     for (let i = bursts.length - 1; i >= 0; i--) {
       const b = bursts[i];
       b.x += b.vx;
@@ -206,20 +203,9 @@
   }
 
   /* =========================================================
-     HYDRATE TEXT & PHOTOS FROM config.js
+     HYDRATE TEXT, PHOTOS & FINAL VIDEO FROM config.js
   ========================================================= */
   const lightboxMap = {};
-
-  function setImgWithFallback(el, src, fallbackSvg) {
-    if (!el) return;
-    el.dataset.fallback = fallbackSvg;
-    el.onerror = function () {
-      if (this.src && !this.src.endsWith(this.dataset.fallback)) {
-        this.src = this.dataset.fallback;
-      }
-    };
-    el.src = src || fallbackSvg;
-  }
 
   function hydrateContent() {
     document.getElementById("cd-heading").textContent = cfg.countdown.heading;
@@ -231,16 +217,16 @@
     document.getElementById("hero-line2").textContent = cfg.hero.line2;
     document.getElementById("hero-hint").textContent = cfg.hero.hintText;
     document.getElementById("hero-next").textContent = cfg.hero.nextText;
-    setImgWithFallback(document.getElementById("hero-img"), cfg.hero.photo, "photos/hero.svg");
+    document.getElementById("hero-img").src = cfg.hero.photo;
 
     document.getElementById("envelope-prompt").textContent = cfg.letter.envelopePrompt;
     document.getElementById("letter-heading").textContent = cfg.letter.heading;
     document.getElementById("hug-text").textContent = cfg.letter.hugButtonText;
     document.getElementById("letter-next").textContent = cfg.letter.nextText;
-    setImgWithFallback(document.getElementById("letter-img-1"), cfg.letter.photos[0], "photos/letter-1.svg");
-    setImgWithFallback(document.getElementById("letter-img-2"), cfg.letter.photos[1], "photos/letter-2.svg");
-    lightboxMap.letter1 = { src: cfg.letter.photos[0], fallback: "photos/letter-1.svg", note: (cfg.letter.photoNotes || [])[0] || "" };
-    lightboxMap.letter2 = { src: cfg.letter.photos[1], fallback: "photos/letter-2.svg", note: (cfg.letter.photoNotes || [])[1] || "" };
+    document.getElementById("letter-img-1").src = cfg.letter.photos[0];
+    document.getElementById("letter-img-2").src = cfg.letter.photos[1];
+    lightboxMap.letter1 = { src: cfg.letter.photos[0], note: (cfg.letter.photoNotes || [])[0] || "" };
+    lightboxMap.letter2 = { src: cfg.letter.photos[1], note: (cfg.letter.photoNotes || [])[1] || "" };
 
     const letterBody = document.getElementById("letter-body");
     letterBody.innerHTML = "";
@@ -256,10 +242,9 @@
     document.getElementById("moments-caption").textContent = cfg.moments.caption;
     document.getElementById("moments-next").textContent = cfg.moments.nextText;
     for (let i = 0; i < 3; i++) {
-      setImgWithFallback(document.getElementById(`moments-img-${i + 1}`), cfg.moments.photos[i], `photos/moments-${i + 1}.svg`);
+      document.getElementById(`moments-img-${i + 1}`).src = cfg.moments.photos[i];
       lightboxMap[`moments${i + 1}`] = {
         src: cfg.moments.photos[i],
-        fallback: `photos/moments-${i + 1}.svg`,
         note: (cfg.moments.photoNotes || [])[i] || ""
       };
     }
@@ -270,7 +255,7 @@
     document.getElementById("more-caption").textContent = cfg.moreMemories.caption;
     document.getElementById("more-next").textContent = cfg.moreMemories.nextText;
     for (let i = 0; i < 4; i++) {
-      setImgWithFallback(document.getElementById(`more-img-${i + 1}`), cfg.moreMemories.photos[i], `photos/more-${i + 1}.svg`);
+      document.getElementById(`more-img-${i + 1}`).src = cfg.moreMemories.photos[i];
       document.getElementById(`more-back-${i + 1}`).textContent = (cfg.moreMemories.backNotes || [])[i] || "more memories with you ♡";
     }
 
@@ -281,8 +266,10 @@
     renderWishList("wishes-right", cfg.wishes.right);
     updateWishCounter();
 
-    setImgWithFallback(document.getElementById("final-img"), cfg.final.photo, "photos/final.svg");
-    lightboxMap.final = { src: cfg.final.photo, fallback: "photos/final.svg", note: cfg.final.photoNote || "" };
+    const finalVid = document.getElementById("final-video");
+    finalVid.src = cfg.final.video;
+    if (cfg.final.poster) finalVid.poster = cfg.final.poster;
+    document.getElementById("final-caption").textContent = (cfg.final.caption || "This is my favorite day of my life") + " ♡";
     document.getElementById("btn-celebrate").textContent = cfg.final.celebrateText;
     document.getElementById("btn-replay").textContent = cfg.final.replayText;
 
@@ -359,25 +346,7 @@
   }
 
   /* =========================================================
-     NAVIGATION
-  ========================================================= */
-  const backBtn = document.getElementById("btn-back");
-
-  function goToScreen(index) {
-    if (index < 0 || index >= totalScreens) return;
-    screens[currentScreen].classList.remove("active");
-    currentScreen = index;
-    screens[currentScreen].scrollTop = 0;
-    screens[currentScreen].classList.add("active");
-
-    backBtn.classList.toggle("hidden", currentScreen === 0);
-    document.querySelectorAll(".progress-dot").forEach((dot, i) => {
-      dot.classList.toggle("active", i === currentScreen);
-    });
-  }
-
-  /* =========================================================
-     BACKGROUND MUSIC LOOP (EXACT 2:32 -> 4:04 UNTIL CLOSED)
+     BACKGROUND MUSIC LOOP (2:32 -> 4:04) + VIDEO VOLUME DUCKING
   ========================================================= */
   const musicPill = document.getElementById("music-pill");
   const musicLabel = document.getElementById("music-label");
@@ -385,6 +354,8 @@
 
   const LOOP_START = typeof cfg.music.startSeconds === "number" ? cfg.music.startSeconds : 152;
   const LOOP_END = typeof cfg.music.endSeconds === "number" ? cfg.music.endSeconds : 244;
+  const FULL_VOL = typeof cfg.music.autoplayVolume === "number" ? cfg.music.autoplayVolume : 85;
+  const DUCK_VOL = typeof cfg.music.videoDuckVolume === "number" ? cfg.music.videoDuckVolume : 20;
 
   let ytPlayer = null;
   let ytReady = false;
@@ -393,6 +364,8 @@
   let siteUnlocked = !(cfg.password && cfg.password.enabled);
   let pendingPlayOnReady = false;
   let loopInterval = null;
+  let musicFadeTimer = null;
+  let currentMusicVol = FULL_VOL;
 
   function updateMusicUI(playing) {
     musicPill.classList.toggle("is-playing", playing);
@@ -401,22 +374,29 @@
       : `Tap for ${cfg.music.title}`;
   }
 
-  function fadeYouTubeVolume(targetVol) {
-    if (!ytPlayer || !ytReady) {
-      pendingPlayOnReady = true;
-      return;
+  function fadeMusicTo(targetVol, durationMs) {
+    if (musicFadeTimer) {
+      clearInterval(musicFadeTimer);
+      musicFadeTimer = null;
     }
-    let vol = 0;
-    ytPlayer.setVolume(0);
-    const timer = setInterval(() => {
-      vol += 10;
-      if (vol >= targetVol) {
-        ytPlayer.setVolume(targetVol);
-        clearInterval(timer);
-      } else {
-        ytPlayer.setVolume(vol);
+    const steps = Math.max(1, Math.round((durationMs || 700) / 50));
+    const startVol = currentMusicVol;
+    let step = 0;
+
+    musicFadeTimer = setInterval(() => {
+      step++;
+      const next = Math.round(startVol + ((targetVol - startVol) * step) / steps);
+      currentMusicVol = Math.max(0, Math.min(100, next));
+      if (cfg.music.localAudioPath) {
+        localAudio.volume = currentMusicVol / 100;
+      } else if (ytPlayer && ytReady && typeof ytPlayer.setVolume === "function") {
+        try { ytPlayer.setVolume(currentMusicVol); } catch (_) {}
       }
-    }, 100);
+      if (step >= steps) {
+        clearInterval(musicFadeTimer);
+        musicFadeTimer = null;
+      }
+    }, 50);
   }
 
   function startLoopWatcher() {
@@ -442,19 +422,28 @@
     }, 250);
   }
 
+  function getTargetMusicVolume() {
+    const finalVid = document.getElementById("final-video");
+    const vidActiveWithSound = currentScreen === 6 && finalVid && !finalVid.paused && !finalVid.muted;
+    return vidActiveWithSound ? DUCK_VOL : FULL_VOL;
+  }
+
   function startMusic(fromUserGesture, forceSeekStart) {
     if (userPaused && !fromUserGesture) return;
 
+    const targetVol = getTargetMusicVolume();
     if (cfg.music.localAudioPath) {
       if (forceSeekStart || localAudio.currentTime < LOOP_START || localAudio.currentTime >= LOOP_END) {
         try { localAudio.currentTime = LOOP_START; } catch (_) {}
       }
-      localAudio.volume = (cfg.music.autoplayVolume || 85) / 100;
+      currentMusicVol = 0;
+      localAudio.volume = 0;
       localAudio
         .play()
         .then(() => {
           unlocked = true;
           updateMusicUI(true);
+          fadeMusicTo(targetVol, 800);
           startLoopWatcher();
         })
         .catch(() => updateMusicUI(false));
@@ -471,8 +460,10 @@
         ytPlayer.seekTo(LOOP_START, true);
       }
       ytPlayer.unMute();
+      currentMusicVol = 0;
+      ytPlayer.setVolume(0);
       ytPlayer.playVideo();
-      fadeYouTubeVolume(cfg.music.autoplayVolume || 85);
+      fadeMusicTo(targetVol, 850);
       startLoopWatcher();
       if (fromUserGesture) unlocked = true;
     } catch (_) {
@@ -493,10 +484,7 @@
       return;
     }
 
-    if (!ytPlayer || !ytReady) {
-      pendingPlayOnReady = true;
-      return;
-    }
+    if (!ytPlayer || !ytReady) return;
     if (ytPlayer.getPlayerState() === 1) {
       userPaused = true;
       ytPlayer.pauseVideo();
@@ -518,7 +506,7 @@
       localAudio.addEventListener("ended", () => {
         if (!userPaused) startMusic(false, true);
       });
-      startMusic(false, true);
+      if (siteUnlocked) startMusic(false, true);
       return;
     }
 
@@ -562,12 +550,112 @@
   }
 
   /* =========================================================
-     INTERACTIVE WIDGETS (ENVELOPE, HUG, LIGHTBOX, FLIP, TEDDY)
+     FINAL VIDEO CONTROLLER + SYNCHRONIZED VOLUME DUCKING
+  ========================================================= */
+  const finalVideo = document.getElementById("final-video");
+  const videoSoundBadge = document.getElementById("video-sound-badge");
+  const videoPlayBtn = document.getElementById("video-play-btn");
+  const videoMuteBtn = document.getElementById("video-mute-btn");
+  const TARGET_VID_VOL = typeof cfg.final.videoVolume === "number" ? cfg.final.videoVolume : 0.9;
+  let videoFadeTimer = null;
+
+  function fadeVideoVolumeTo(targetVol, durationMs) {
+    if (videoFadeTimer) {
+      clearInterval(videoFadeTimer);
+      videoFadeTimer = null;
+    }
+    const steps = Math.max(1, Math.round((durationMs || 650) / 50));
+    const startVol = finalVideo.volume;
+    let step = 0;
+    videoFadeTimer = setInterval(() => {
+      step++;
+      const next = startVol + ((targetVol - startVol) * step) / steps;
+      finalVideo.volume = Math.max(0, Math.min(1, next));
+      if (step >= steps) {
+        clearInterval(videoFadeTimer);
+        videoFadeTimer = null;
+      }
+    }, 50);
+  }
+
+  function syncVideoButtons() {
+    videoPlayBtn.textContent = finalVideo.paused ? "▶" : "❚❚";
+    videoMuteBtn.textContent = finalVideo.muted ? "🔇" : "🔊";
+  }
+
+  function syncBackgroundDucking() {
+    if (userPaused) return;
+    const shouldDuck = currentScreen === 6 && !finalVideo.paused && !finalVideo.muted;
+    fadeMusicTo(shouldDuck ? DUCK_VOL : FULL_VOL, 750);
+  }
+
+  function startFinalVideo() {
+    finalVideo.currentTime = 0;
+    finalVideo.muted = false;
+    finalVideo.volume = 0;
+    videoSoundBadge.classList.add("hidden");
+
+    const p = finalVideo.play();
+    if (p && typeof p.then === "function") {
+      p.then(() => {
+        fadeVideoVolumeTo(TARGET_VID_VOL, 750);
+        syncVideoButtons();
+        syncBackgroundDucking();
+      }).catch(() => {
+        // Fallback if browser blocks unmuted video autoplay
+        finalVideo.muted = true;
+        finalVideo.volume = TARGET_VID_VOL;
+        finalVideo.play().catch(() => {});
+        videoSoundBadge.classList.remove("hidden");
+        syncVideoButtons();
+        syncBackgroundDucking();
+      });
+    }
+  }
+
+  function stopFinalVideo() {
+    if (videoFadeTimer) {
+      clearInterval(videoFadeTimer);
+      videoFadeTimer = null;
+    }
+    finalVideo.pause();
+    finalVideo.currentTime = 0;
+    videoSoundBadge.classList.add("hidden");
+    syncVideoButtons();
+    if (!userPaused) fadeMusicTo(FULL_VOL, 750);
+  }
+
+  /* =========================================================
+     NAVIGATION
+  ========================================================= */
+  const backBtn = document.getElementById("btn-back");
+
+  function goToScreen(index) {
+    if (index < 0 || index >= totalScreens) return;
+    const prevScreen = currentScreen;
+    screens[currentScreen].classList.remove("active");
+    currentScreen = index;
+    screens[currentScreen].scrollTop = 0;
+    screens[currentScreen].classList.add("active");
+
+    backBtn.classList.toggle("hidden", currentScreen === 0);
+    document.querySelectorAll(".progress-dot").forEach((dot, i) => {
+      dot.classList.toggle("active", i === currentScreen);
+    });
+
+    if (currentScreen === 6) {
+      startFinalVideo();
+    } else if (prevScreen === 6) {
+      stopFinalVideo();
+    }
+  }
+
+  /* =========================================================
+     INTERACTIVE WIDGETS
   ========================================================= */
   function setupInteractions() {
-    // Next buttons
     document.querySelectorAll("[data-next]").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
+      btn.addEventListener("click", () => {
         const rect = btn.getBoundingClientRect();
         if (btn.id === "btn-open-surprise") {
           spawnFirework(rect.left + rect.width / 2, rect.top);
@@ -582,7 +670,6 @@
 
     backBtn.addEventListener("click", () => goToScreen(currentScreen - 1));
 
-    // Replay resets envelope too so they can re-open it
     document.getElementById("btn-replay").addEventListener("click", () => {
       document.getElementById("envelope-stage").classList.remove("hidden");
       document.getElementById("btn-open-envelope").classList.remove("is-opening");
@@ -593,6 +680,54 @@
     musicPill.addEventListener("click", (e) => {
       e.stopPropagation();
       toggleMusic();
+    });
+
+    // Final video controls
+    function toggleVideoPlay(e) {
+      e.stopPropagation();
+      if (finalVideo.paused) {
+        finalVideo.play().then(() => {
+          syncVideoButtons();
+          syncBackgroundDucking();
+        }).catch(() => {});
+      } else {
+        finalVideo.pause();
+        syncVideoButtons();
+        syncBackgroundDucking();
+      }
+    }
+
+    function toggleVideoMute(e) {
+      e.stopPropagation();
+      finalVideo.muted = !finalVideo.muted;
+      if (!finalVideo.muted) {
+        videoSoundBadge.classList.add("hidden");
+        finalVideo.volume = TARGET_VID_VOL;
+      }
+      syncVideoButtons();
+      syncBackgroundDucking();
+    }
+
+    document.getElementById("final-video-wrap").addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      if (finalVideo.muted) {
+        toggleVideoMute(e);
+      } else {
+        toggleVideoPlay(e);
+      }
+    });
+    videoPlayBtn.addEventListener("click", toggleVideoPlay);
+    videoMuteBtn.addEventListener("click", toggleVideoMute);
+    videoSoundBadge.addEventListener("click", (e) => {
+      e.stopPropagation();
+      finalVideo.muted = false;
+      finalVideo.volume = 0;
+      videoSoundBadge.classList.add("hidden");
+      finalVideo.play().then(() => {
+        fadeVideoVolumeTo(TARGET_VID_VOL, 600);
+        syncVideoButtons();
+        syncBackgroundDucking();
+      }).catch(() => {});
     });
 
     // Wax-sealed envelope open
@@ -713,7 +848,7 @@
         e.stopPropagation();
         const item = lightboxMap[el.dataset.lightboxKey];
         if (!item) return;
-        setImgWithFallback(lbImg, item.src, item.fallback);
+        lbImg.src = item.src;
         lbNote.textContent = item.note || "";
         lightbox.classList.remove("hidden");
       };
@@ -734,7 +869,14 @@
     // Global tap heart burst + Screen 5 tap-sky fireworks + music unlock
     window.addEventListener("pointerdown", (e) => {
       if (siteUnlocked && !unlocked && !userPaused) startMusic(true, true);
-      if (e.target.closest("button") || e.target.closest(".flip-polaroid") || e.target.closest(".clickable-photo")) return;
+      if (
+        e.target.closest("button") ||
+        e.target.closest(".flip-polaroid") ||
+        e.target.closest(".clickable-photo") ||
+        e.target.closest(".final-video-wrap")
+      ) {
+        return;
+      }
       if (currentScreen === 4) {
         spawnFirework(e.clientX, e.clientY);
       } else {
@@ -788,7 +930,6 @@
         spawnFirework(rect.left + rect.width * 0.25, rect.top + 40);
         spawnFirework(rect.left + rect.width * 0.75, rect.top + 40);
         spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
-        // Start music immediately on unlock gesture at 2:32 (152s) looping to 4:04 (244s)
         userPaused = false;
         startMusic(true, true);
         setTimeout(() => {

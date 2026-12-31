@@ -1,17 +1,17 @@
-# Photos Folder
+# Photos & Final Video
 
-Drop your 11 photos here, then update the filenames in `../config.js` (for example changing `photos/hero.svg` to `photos/hero.jpg`).
+Curated, upright, web-optimized media (zero duplicates):
 
-| Slot | Recommended Filename | Screen |
+| File | Screen | Content |
 | --- | --- | --- |
-| Hero background | `hero.jpg` (landscape 16:9) | Screen 2 |
-| Letter Polaroid 1 | `letter-1.jpg` | Screen 3 |
-| Letter Polaroid 2 | `letter-2.jpg` | Screen 3 |
-| 2026 Film Frame 1 | `moments-1.jpg` | Screen 4 |
-| 2026 Film Frame 2 | `moments-2.jpg` | Screen 4 |
-| 2026 Film Frame 3 | `moments-3.jpg` | Screen 4 |
-| More Memories 1 | `more-1.jpg` | Screen 5 |
-| More Memories 2 | `more-2.jpg` | Screen 5 |
-| More Memories 3 | `more-3.jpg` | Screen 5 |
-| More Memories 4 | `more-4.jpg` | Screen 5 |
-| Final Polaroid | `final.jpg` | Screen 7 |
+| `hero.jpg` | Screen 2 | Couple cover photo (EXIF rotation fixed upright) |
+| `letter-1.jpg` | Screen 3 | Cheek kiss Polaroid |
+| `letter-2.jpg` | Screen 3 | Mecka solo mall photobooth smile |
+| `moments-1.jpg` | Screen 4 | Cafe mirror selfie |
+| `moments-2.jpg` | Screen 4 | Night ride together |
+| `moments-3.jpg` | Screen 4 | Beach day together |
+| `more-1.jpg` | Screen 5 | Car ride together |
+| `more-2.jpg` | Screen 5 | Cozy bh moment |
+| `more-3.jpg` | Screen 5 | Cute goofy solo of Mecka |
+| `more-4.jpg` | Screen 5 | Food / ice-cream date together |
+| `end.mp4` + `end-poster.jpg` | Screen 7 | Final video (`"This is my favorite day of my life"`, audio normalized `-16 LUFS`) |
